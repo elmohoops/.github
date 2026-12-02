@@ -29,6 +29,7 @@ Use the guide for operational procedures involving:
 - Managing active basketball teams, including three-team and four-team seasons
 - Updating rosters, coaching staff, and game schedules
 - Updating Booster Board members
+- Maintaining sponsors, logo assets, and carousel settings
 - Maintaining Wix content and navigation
 - Testing and publishing changes
 - Website Manager transition
@@ -53,19 +54,21 @@ changes.
 | Booster Board members | Google Sheets |
 | Current basketball season for Booster Board | Google Sheets |
 | Active basketball teams | Wix, Google Sheets, and Schedule configuration (see maintenance guide) |
-| Sponsor information | Wix |
+| Sponsor information, visibility, levels and carousel settings | Google Sheets |
+| New or replacement sponsor logo files | GitHub `sponsors/assets/` |
+| Current basketball season for sponsors | Google Sheets |
+| Sponsors application appearance or behavior | GitHub `sponsors` repository |
 | Registration information | Wix |
 | General page text or images | Wix |
 | Navigation or page layout | Wix |
 | Contact information | Wix |
 | Schedule application appearance or behavior | GitHub `schedule` repository |
 | Roster application appearance or behavior | GitHub `rosters` repository |
-| Booster Board application appearance or behavior | GitHub `board` repository |
+| Booster Board application appearance or behavior | GitHub `boosters` repository |
 
 As a general rule:
 
-**Content changes belong in Wix or Google. Code changes belong in
-GitHub.**
+**Routine content changes belong in Wix or Google. Code and sponsor logo assets belong in GitHub.**
 
 ------------------------------------------------------------------------
 
@@ -74,22 +77,19 @@ GitHub.**
 The ELMOHoops website uses three primary services:
 
 ``` text
-                    ELMOHoops.org
-                         │
-                         │
-                        Wix
-                  Main Website/UI
-                         │
-             ┌───────────┼───────────┐
-             │           │           │
-          Schedule    Rosters      Board
-             │           │           │
-          GitHub       GitHub       GitHub
-           Pages        Pages        Pages
-             │           │           │
-             │           │           │
-          Google       Google       Google
-         Calendar      Sheets       Sheets
+                         ELMOHoops.org
+                               │
+                              Wix
+                        Main Website/UI
+                               │
+         ┌─────────────┬───────┴───────┬─────────────┐
+         │             │               │             │
+      Schedule       Rosters        Boosters      Sponsors
+         │             │               │             │
+     GitHub Pages  GitHub Pages    GitHub Pages  GitHub Pages
+         │             │               │             │
+       Google        Google          Google        Google
+      Calendar       Sheets          Sheets        Sheets
 ```
 
 Another way to think about the system:
@@ -117,17 +117,17 @@ Wix is the primary public website and controls:
 -   Page layout
 -   Home page
 -   Registration information
--   Sponsor information
+-   Surrounding Sponsors section layout and iframe sizing
 -   Physicals and athletic-clearance information
 -   Contact information
 -   General text and images
 -   Other normal website content
 
-The Schedule, Rosters, and Booster Board applications are hosted
+The Schedule, Rosters, Booster Board, and Sponsors applications are hosted
 separately on GitHub Pages and embedded into Wix using HTML/iframe
 elements.
 
-For normal website content changes, start in Wix.
+For normal website content changes, start in Wix. Sponsor records and carousel settings are maintained in Google Sheets; logo files are stored in GitHub.
 
 ------------------------------------------------------------------------
 
@@ -199,11 +199,11 @@ team configuration, and troubleshooting.
 
 Repository:
 
-https://github.com/elmohoops/board
+https://github.com/elmohoops/boosters
 
 Live application:
 
-https://elmohoops.github.io/board/
+https://elmohoops.github.io/boosters/
 
 Purpose:
 
@@ -216,6 +216,23 @@ Data source:
 
 See the repository README for spreadsheet structure, season rollover,
 Wix iframe sizing, and troubleshooting.
+
+------------------------------------------------------------------------
+
+### Sponsors
+
+Repository: https://github.com/elmohoops/sponsors
+
+Live application: https://elmohoops.github.io/sponsors/
+
+Displays the responsive Platinum, Gold, and Silver sponsor carousels.
+
+Data source: **Google Sheets** (`Sponsors - Sponsor` and `Sponsors - Configuration`).
+Logo files are stored in the repository's `assets/` directory.
+
+Sponsor visibility, names, links, levels, order, current season, and rotation
+settings are maintained in Google Sheets. Wix supplies the surrounding layout
+and court background. See the Sponsors README for technical details.
 
 ------------------------------------------------------------------------
 
@@ -246,6 +263,7 @@ Google Sheets provides data for:
 -   Team rosters
 -   Coaching staffs
 -   Booster Board members
+-   Sponsor records, visibility, sponsorship levels and carousel settings
 -   Current-season configuration
 
 Use the appropriate spreadsheet rather than editing application code for
@@ -329,18 +347,27 @@ in the spreadsheet's `Configuration` tab.
 
 Previous Board seasons can remain in the spreadsheet.
 
+### Sponsors
+
+Add new-season records to `Sponsors - Sponsor`, verify `Active`, `Level`,
+`Order`, logo paths and website links, then update `CurrentSeason` in
+`Sponsors - Configuration`. Preserve historical records and logo assets.
+Upload any new logos to `sponsors/assets/` and verify desktop and mobile
+carousel behavior. Allow time for published Sheet changes to propagate.
+
 ------------------------------------------------------------------------
 
 ## GitHub Pages
 
-The three custom applications are hosted using GitHub Pages.
+The four custom applications are hosted using GitHub Pages.
 
 Production applications:
 
 ``` text
 https://elmohoops.github.io/schedule/
 https://elmohoops.github.io/rosters/
-https://elmohoops.github.io/board/
+https://elmohoops.github.io/boosters/
+https://elmohoops.github.io/sponsors/
 ```
 
 The Wix website embeds these applications.
@@ -369,6 +396,7 @@ GitHub should normally only be changed when modifying application:
 -   Features
 -   Data-source configuration
 -   API configuration
+-   Sponsor logo assets
 
 Before modifying an application, read that repository's README.
 
@@ -385,8 +413,9 @@ For significant changes:
 9.  Create a Git tag/release for significant stable versions when
     appropriate.
 
-The Schedule application includes a development area intended for
-testing changes before promotion to production.
+The Schedule and Sponsors applications include development areas (`dev/`)
+for testing before promotion to production. Preserve the Sponsors production
+transparent background; do not promote its DEV-only court background.
 
 ------------------------------------------------------------------------
 
@@ -431,6 +460,7 @@ verify that the incoming manager has appropriate access to:
 -   Required Google Calendars
 -   Roster Google Sheet
 -   Booster Board Google Sheet
+-   Sponsors Google Sheet and sponsor logo assets
 -   Google Cloud project used by the Schedule application
 -   Any other program-owned website services
 
@@ -478,6 +508,16 @@ Check the roster Google Sheet.
 ### The Booster Board information is wrong, but the page works
 
 Check the Board Google Sheet.
+
+### Sponsor information or carousel settings are wrong
+
+Check the Sponsors Google Sheet, including `CurrentSeason`, `Active`, and
+level configuration. Allow time for published data to propagate.
+
+### A sponsor logo is missing
+
+Check the relative `Logo` path, exact filename capitalization, and the
+production `sponsors/assets/` directory.
 
 ### A GitHub application will not load
 
@@ -531,8 +571,9 @@ Use those documents for technical maintenance:
     Calendar integration, Calendar API, development/production workflow
 -   [`rosters`](https://github.com/elmohoops/rosters) - roster
     spreadsheet structure, team URLs, season management
--   [`board`](https://github.com/elmohoops/board) - Board spreadsheet
+-   [`boosters`](https://github.com/elmohoops/boosters) - Board spreadsheet
     structure, season management, Wix iframe behavior
+-   [`sponsors`](https://github.com/elmohoops/sponsors) - sponsor spreadsheet, logo assets, carousel configuration, DEV/PROD workflow
 
 This organization-level README explains the overall system.
 
@@ -551,11 +592,11 @@ Remember:
 
 **Google Calendar = Schedule**
 
-**Google Sheets = Rosters, Coaches, and Booster Board**
+**Google Sheets = Rosters, Coaches, Booster Board, and Sponsors**
 
 **Wix = Main Website Content**
 
-**GitHub = Custom Application Code**
+**GitHub = Custom Application Code and Sponsor Logo Assets**
 
 If a routine content update can be made in Wix, Google Calendar, or
 Google Sheets, it generally should be made there rather than by
