@@ -12,10 +12,11 @@ This guide provides operational instructions for maintaining the ELMO Hoops webs
 
 | Component | Platform | Purpose |
 | --- | --- | --- |
-| Main website | Wix | Navigation, homepage, registration links, sponsors and program information |
+| Main website | Wix | Navigation, homepage, registration links and program information |
 | Team rosters | Google Sheets / GitHub Pages | Players and coaching staff |
 | Schedule | Google Calendar / GitHub Pages | Games, tournaments and team events |
 | Booster Board | Google Sheets / GitHub Pages | Board members, positions and contact information |
+| Sponsors | Google Sheets / GitHub Pages | Sponsor records, visibility, levels and carousel settings; logo assets in GitHub |
 | Schedule API | Google Cloud | Google Calendar API access |
 
 The GitHub Pages applications are embedded in Wix. Changes to their underlying data generally do not require republishing Wix. Changes to Wix content, navigation or embed URLs do require publishing Wix.
@@ -26,7 +27,8 @@ The GitHub Pages applications are embedded in Wix. Changes to their underlying d
 | --- | --- | --- |
 | Rosters | [rosters](https://github.com/elmohoops/rosters) | [Rosters](https://elmohoops.github.io/rosters/) |
 | Schedule | [schedule](https://github.com/elmohoops/schedule) | [Schedule](https://elmohoops.github.io/schedule/) |
-| Booster Board | [board](https://github.com/elmohoops/board) | [Board](https://elmohoops.github.io/board/) |
+| Booster Board | [boosters](https://github.com/elmohoops/boosters) | [Board](https://elmohoops.github.io/boosters/) |
+| Sponsors | [sponsors](https://github.com/elmohoops/sponsors) | [Sponsors](https://elmohoops.github.io/sponsors/) |
 
 For implementation details, consult each repository's README. The [Schedule DEV application](https://elmohoops.github.io/schedule/dev/) is used to test schedule code and configuration changes before production.
 
@@ -42,7 +44,7 @@ Complete these tasks before the new basketball season begins:
 - [ ] Review the active team calendars and enter the new game schedule.
 - [ ] Update Wix team navigation and homepage roster links if the team structure changes.
 - [ ] Review coaching information, registration links, athletic clearance information and contact details in Wix.
-- [ ] Review sponsor logos, sponsorship tiers and links.
+- [ ] Prepare new-season sponsor records, upload new logo assets as needed, and update the Sponsors `CurrentSeason` setting. Verify active tiers, links and carousel settings.
 - [ ] Verify the desktop and mobile website and publish any Wix changes.
 
 Use the season format `YYYY-YYYY` (for example, `2026-2027`). Retain historical spreadsheet records rather than overwriting prior seasons. If the spreadsheet uses season dropdowns, add the new season to their source lists as needed.
@@ -169,7 +171,35 @@ Verify the board on the Wix Addt'l Info page. If the board grows, adjust the emb
 
 ## 8. Managing sponsors and Wix content
 
-The homepage contains Platinum, Gold and Silver sponsor sections. Maintain the existing tier hierarchy: Platinum cards are largest, followed by Gold and Silver. Use centered sponsor logos on neutral white cards, consistent padding and working sponsor links where applicable. Review mobile layouts after adding or removing sponsors.
+### Sponsor records and settings
+
+Use the program's Sponsors Google Sheet. The [Sponsors README](https://github.com/elmohoops/sponsors) describes its configuration; the [live carousel](https://elmohoops.github.io/sponsors/) is embedded in Wix.
+
+| Tab | Columns / purpose |
+| --- | --- |
+| `Sponsors - Sponsor` | Season, Order, Active, Level, Name, Logo, Website |
+| `Sponsors - Configuration` | `CurrentSeason`, `ShowSponsorName`, and level settings (`Level`, `Display Order`, `Rotation Seconds`) |
+
+1. Add or update one row per sponsor for the appropriate season. Use numeric `Order` values within each level and select Platinum, Gold or Silver.
+2. Set `Active` to `TRUE` to display a sponsor or `FALSE` to hide it without deleting its record. Only active sponsors matching `CurrentSeason` appear. Empty levels are omitted automatically.
+3. Enter the sponsor name, relative logo path and optional website URL. A populated website makes the card clickable.
+4. In the Configuration tab, set `ShowSponsorName` to `TRUE` or `FALSE` as desired. Adjust level display order and rotation seconds only when needed. Each level rotates independently; the spreadsheet is the source of truth.
+5. Allow time for published Google Sheets changes to propagate, then refresh and verify the carousel. The initial sponsor may be selected randomly; use the navigation controls to check all sponsors.
+
+### Adding or replacing logo files
+
+1. Obtain the approved sponsor artwork. Existing artwork normally does not need resizing solely for display.
+2. Open the [Sponsors repository assets directory](https://github.com/elmohoops/sponsors/tree/main/assets) and upload the image to the production `assets/` directory. Commit the change and allow GitHub Pages to deploy.
+3. Enter the exact relative path in the `Logo` column, for example `assets/SP_Longevity.png`. Filename capitalization must match. If replacing artwork, consider a new filename to preserve historical logos.
+4. Verify the image loads in the live carousel. Preserve logo files referenced by historical records.
+
+### Sponsor season rollover and verification
+
+Add new-season rows before changing `CurrentSeason` in `Sponsors - Configuration`. Verify the season values, active flags, tiers, logo paths and links. Retain prior seasons. Check automatic rotation, manual arrows, sponsor names and links on desktop and mobile. If the number of active levels or name visibility changes, check the Wix iframe height and publish any necessary Wix layout changes.
+
+Routine sponsor data changes do not require Wix publishing or application code changes. New logo assets require GitHub deployment. For carousel code or styling changes, test in `dev/` before promoting to production; preserve the transparent production background and do not copy the DEV-only court background.
+
+### Other Wix content
 
 Preserve the site's wood-court background and established design language. The application accent palette includes cardinal `#7A1719`, gold `#D4AF37`, white `#FFFFFF` and dark charcoal `#333333`. Team schedule colors are separate identifiers; retain visible team names so color is not the only way to distinguish teams.
 
@@ -179,12 +209,14 @@ Keep the homepage welcome message current. Add announcements only when useful an
 
 | Change | Test | Deployment |
 | --- | --- | --- |
-| Roster or board data | Direct application and Wix page | Normally automatic from Google Sheets |
+| Roster, board or sponsor data | Direct application and Wix page | Normally automatic from Google Sheets |
 | Calendar event data | Schedule and Wix Calendar page | Normally automatic from Google Calendar |
+| Sponsor logo assets | Verify deployed image and live carousel | GitHub Pages deployment from `main` |
+| Sponsors code/configuration | Sponsors DEV, then PROD; verify transparent background | GitHub Pages deployment from `main` |
 | Schedule code/configuration | Schedule DEV, then PROD | GitHub Pages deployment from `main` |
 | Wix content/navigation/layout | Desktop and mobile Preview | Wix Publish |
 
-Use descriptive Git commit messages. Keep DEV and PROD schedule changes synchronized after successful testing. The existing Schedule DEV directory is a test application, not a separate Git branch. Do not assume the roster or board repositories have equivalent DEV environments.
+Use descriptive Git commit messages. Keep DEV and PROD schedule changes synchronized after successful testing. The Schedule and Sponsors DEV directories are test applications, not separate Git branches. Do not assume the roster or board repositories have equivalent DEV environments.
 
 After publishing, open the public website in a private browser window or refresh it to verify what visitors actually see. Check navigation, links, data, mobile layout and embedded content. For code changes, consider tagging a release after successful verification; routine spreadsheet or calendar edits do not require GitHub releases.
 
@@ -193,6 +225,9 @@ After publishing, open the public website in a private browser window or refresh
 | Symptom | First checks |
 | --- | --- |
 | Missing roster or board members | CurrentSeason, exact season/team values, spreadsheet tabs and sharing/publishing settings |
+| Missing sponsors | Published Sheet access, CurrentSeason, Active, level and propagation delay |
+| Missing sponsor logo | Exact relative path and filename capitalization; production assets directory |
+| Wrong sponsor rotation or names | Rotation Seconds, Display Order and ShowSponsorName in Sponsors configuration |
 | Wrong team roster | Wix embed URL and `team` query parameter |
 | Missing games | Correct calendar, enabled setting, event date and existing event format |
 | Schedule stuck on Loading | Browser developer console and Network tab; check failed JavaScript or Google Calendar API requests |
@@ -209,9 +244,9 @@ The GitHub organization owns the application repositories so that maintenance ca
 - [ ] Confirm access to the Wix site, domain management and billing responsibilities.
 - [ ] Invite the incoming manager to the GitHub organization using their own GitHub account and assign appropriate permissions.
 - [ ] Ensure at least two trusted, authorized organization owners are available where practical.
-- [ ] Confirm access to the program Google account, roster and board spreadsheets, and team calendars.
+- [ ] Confirm access to the program Google account, roster, board and Sponsors spreadsheets, and team calendars.
 - [ ] Confirm authorized access to the Google Cloud project and Calendar API configuration.
-- [ ] Review registration forms, sponsor assets and public contact information.
+- [ ] Review registration forms, sponsor assets and public contact information. Verify the incoming manager can update sponsor data and upload logo files.
 - [ ] Review this guide and each application README with the incoming manager.
 - [ ] Have the incoming manager complete a routine data update and verify it on the website.
 - [ ] Verify account recovery methods, multifactor authentication and billing continuity before removing outgoing access.
