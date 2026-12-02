@@ -59,12 +59,12 @@ Prepare and review new-season records before changing `CurrentSeason`, because c
 | --- | --- | --- | --- |
 | Varsity | Active | Active | `Varsity` |
 | Junior Varsity (JV) | Active | Active | `Junior Varsity` |
-| Freshmen | Active | Active | `Freshman` |
+| Freshman | Active | Active | `Freshman` |
 | Frosh/Soph | Inactive | Active | `Frosh/Soph` |
 
 Frosh/Soph is the optional fourth team. Confirm the actual team structure each season rather than assuming it remains unchanged.
 
-**Preserve inactive team pages, calendars and configuration entries.** Hide or disable them instead of deleting them. The public Wix menu uses Freshmen, while the roster application and schedule configuration use Freshman. Keep the existing internal identifiers intact.
+**Preserve inactive team pages, calendars and configuration entries.** Hide or disable them instead of deleting them. 
 
 ### Step 1 — Update roster data
 
