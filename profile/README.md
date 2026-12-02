@@ -15,47 +15,52 @@ here before changing any code.
 
 ------------------------------------------------------------------------
 
+## Website Maintenance Guide — Start Here
+
+**[Open the Website Maintenance Guide](https://github.com/elmohoops/.github/blob/main/docs/WEBSITE_MAINTENANCE.md)**
+
+The maintenance guide is the primary operational reference for current and
+future Website Managers. Read it before performing annual season rollover,
+changing active teams, or making routine website updates.
+
+Use the guide for operational procedures involving:
+
+- Annual season rollover
+- Managing active basketball teams, including three-team and four-team seasons
+- Updating rosters, coaching staff, and game schedules
+- Updating Booster Board members
+- Maintaining Wix content and navigation
+- Testing and publishing changes
+- Website Manager transition
+
+This profile README provides the overall architecture and directs managers
+to the appropriate services. The maintenance guide explains operational
+procedures, while the individual repository READMEs provide technical details.
+
+------------------------------------------------------------------------
+
 ## Quick Start: What Are You Trying to Change?
 
 Most routine website updates do **not** require programming or GitHub
 changes.
 
-  -----------------------------------------------------------------------
-  What you need to change             Where to make the change
-  ----------------------------------- -----------------------------------
-  Game or event schedule              Google Calendar
-
-  Player roster                       Google Sheets
-
-  Coaching staff                      Google Sheets
-
-  Current basketball season for       Google Sheets
-  rosters                             
-
-  Booster Board members               Google Sheets
-
-  Current basketball season for       Google Sheets
-  Booster Board                       
-
-  Sponsor information                 Wix
-
-  Registration information            Wix
-
-  General page text or images         Wix
-
-  Navigation or page layout           Wix
-
-  Contact information                 Wix
-
-  Schedule application appearance or  GitHub `schedule` repository
-  behavior                            
-
-  Roster application appearance or    GitHub `rosters` repository
-  behavior                            
-
-  Booster Board application           GitHub `board` repository
-  appearance or behavior              
-  -----------------------------------------------------------------------
+| What you need to change | Where to make the change |
+| --- | --- |
+| Game or event schedule | Google Calendar |
+| Player roster | Google Sheets |
+| Coaching staff | Google Sheets |
+| Current basketball season for rosters | Google Sheets |
+| Booster Board members | Google Sheets |
+| Current basketball season for Booster Board | Google Sheets |
+| Active basketball teams | Wix, Google Sheets, and Schedule configuration (see maintenance guide) |
+| Sponsor information | Wix |
+| Registration information | Wix |
+| General page text or images | Wix |
+| Navigation or page layout | Wix |
+| Contact information | Wix |
+| Schedule application appearance or behavior | GitHub `schedule` repository |
+| Roster application appearance or behavior | GitHub `rosters` repository |
+| Booster Board application appearance or behavior | GitHub `board` repository |
 
 As a general rule:
 
@@ -283,6 +288,13 @@ information.
 
 ## Normal Season-to-Season Maintenance
 
+For the complete annual checklist and active-team change procedures, see the
+[Website Maintenance Guide](https://github.com/elmohoops/.github/blob/main/docs/WEBSITE_MAINTENANCE.md).
+
+The normal three-team configuration is Varsity, Junior Varsity, and Freshman
+(displayed as Freshmen in Wix navigation). Frosh/Soph is an optional fourth
+team. Verify the active teams each season before updating the website.
+
 ### Schedule
 
 Continue using the appropriate Google Calendars.
@@ -425,6 +437,8 @@ verify that the incoming manager has appropriate access to:
 The new Website Manager should be added to the GitHub organization using
 their own GitHub account.
 
+Review the [Website Maintenance Guide](https://github.com/elmohoops/.github/blob/main/docs/WEBSITE_MAINTENANCE.md) with the incoming manager as part of the handoff.
+
 Once the handoff is complete, organization permissions can be adjusted
 as appropriate.
 
@@ -506,6 +520,9 @@ make sure it exactly matches the Season value in the new Board rows.
 
 ## Repository Documentation
 
+For routine operational maintenance, start with the
+[Website Maintenance Guide](https://github.com/elmohoops/.github/blob/main/docs/WEBSITE_MAINTENANCE.md).
+
 Each application contains its own detailed README.
 
 Use those documents for technical maintenance:
@@ -518,6 +535,8 @@ Use those documents for technical maintenance:
     structure, season management, Wix iframe behavior
 
 This organization-level README explains the overall system.
+
+The Website Maintenance Guide explains how to perform operational updates.
 
 The individual repository READMEs explain how each application works.
 
