@@ -309,8 +309,7 @@ information.
 For the complete annual checklist and active-team change procedures, see the
 [Website Maintenance Guide](https://github.com/elmohoops/.github/blob/main/docs/WEBSITE_MAINTENANCE.md).
 
-The normal three-team configuration is Varsity, Junior Varsity, and Freshman
-(displayed as Freshmen in Wix navigation). Frosh/Soph is an optional fourth
+The normal three-team configuration is Varsity, Junior Varsity, and Freshman. Frosh/Soph is an optional fourth
 team. Verify the active teams each season before updating the website.
 
 ### Schedule
